@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- 只允許載入本站自己的程式與資料；即使有惡意標題混進來，也無法執行外部腳本或把資料送出去 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- 嚴格 CSP：只允許載入本站資源，對外連線僅限 Anthropic 官方 API（供使用者自填金鑰時直接呼叫），杜絕金鑰外洩到第三方 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.anthropic.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>台灣輿情觀測｜今天台灣在吵什麼？</title>
-<meta name="description" content="每天彙整國內各大媒體新聞，分析今日討論熱度、各媒體著重議題與報導分布異常訊號。">
+<meta name="description" content="每天彙整國內各大媒體新聞，聚焦公共議題熱度、報導分布異常訊號與媒體風格比較，並支援瀏覽器端自填 Claude 金鑰產生即時 AI 導讀。">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
       <h1>今天台灣<mark>發生哪些事</mark>？</h1>
     </div>
     <div class="tools">
-      <button id="open-report" class="report-btn" type="button" hidden>📰 一分鐘看懂今天</button>
+      <button id="open-ai" class="report-btn" type="button">🤖 AI 導讀</button>
       <div class="datebar">
         <button id="prev" type="button" aria-label="前一天">‹</button>
         <select id="date" aria-label="選擇日期"></select>
@@ -43,12 +43,15 @@
   <main id="app" aria-live="polite"><p class="loading">載入中…</p></main>
 </div>
 
-<!-- 一分鐘看懂今天：進站自動彈出，右上角關閉；之後可從頁首按鈕再打開 -->
-<div id="report" class="modal" hidden>
-  <div class="sheet-bg" data-close-report></div>
-  <section class="modal-body" role="dialog" aria-modal="true" aria-labelledby="report-title">
-    <div class="sheet-bar"><span id="report-title">📰 一分鐘看懂今天</span><button class="close" type="button" data-close-report aria-label="關閉">✕</button></div>
-    <div class="sheet-scroll" id="report-content"></div>
+<!-- 前端自填 Claude 金鑰（BYOK）與 AI 導讀彈窗 -->
+<div id="ai-modal" class="modal" hidden>
+  <div class="sheet-bg" data-close-ai></div>
+  <section class="modal-body" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="sheet-bar">
+      <span id="ai-modal-title">🤖 AI 導讀（自帶 Claude 金鑰）</span>
+      <button class="close" type="button" data-close-ai aria-label="關閉">✕</button>
+    </div>
+    <div class="sheet-scroll" id="ai-modal-content"></div>
   </section>
 </div>
 

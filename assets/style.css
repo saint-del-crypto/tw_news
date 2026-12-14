@@ -262,3 +262,21 @@ main > .stats:first-child { margin-top: 20px; }
 .seg + .sub { margin: 10px 0 12px; }
 .chart.pad { padding: 14px; }
 section.block + section.block { margin-top: 44px; }
+
+/* 前端自帶 Claude 金鑰（BYOK）與低樣本提示 */
+.warn-sample { margin: 0 0 14px; background: var(--card-2); color: var(--text); }
+.ai-security { padding: 12px 14px; background: var(--card-2); border: 2px solid var(--edge); border-radius: 14px; font-size: 13px; }
+.ai-security b { display: block; margin-bottom: 6px; font-size: 13.5px; }
+.ai-security ul { padding-left: 1.25em; display: grid; gap: 4px; color: var(--text-2); }
+.ai-form { margin-top: 14px; display: grid; gap: 8px; }
+.ai-lbl { font-size: 12.5px; font-weight: 800; color: var(--text-2); margin-top: 4px; }
+.ai-form input[type="password"], .ai-form select {
+  width: 100%; height: 42px; padding: 0 12px; border: 2px solid var(--edge);
+  border-radius: 12px; background: var(--card); color: var(--text); font: inherit;
+}
+.ai-chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); margin-top: 4px; cursor: pointer; }
+.ai-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ai-actions .btn:disabled { opacity: .45; cursor: not-allowed; }
+.ai-err { margin-top: 4px; padding: 8px 10px; border-radius: 10px; background: rgba(229, 38, 63, .12); color: var(--critical); font-size: 13px; font-weight: 700; }
+.modal-body .brief.in-modal { margin-top: 16px; }
+

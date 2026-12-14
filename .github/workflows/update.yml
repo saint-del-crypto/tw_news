@@ -2,18 +2,9 @@ name: Update data and deploy
 
 on:
   schedule:
-    # GitHub 的定時排程常被延後或跳過（實測每 4–8 小時才跑一次），所以每小時排兩個時間點提高命中率
+    # GitHub 的定時排程常被延後或跳過，每小時排兩個時間點提高命中率
     - cron: "7,37 * * * *"
   workflow_dispatch:
-    inputs:
-      force_ai:
-        description: "這次強制執行 AI 註解"
-        type: boolean
-        default: false
-      fresh:
-        description: "忽略快取，即使內容沒變也重跑 AI（會多花 token）"
-        type: boolean
-        default: false
   push:
     branches: [main]
     paths: ["index.html", "assets/**", "pipeline/**", ".github/workflows/update.yml"]
@@ -28,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20  # AI 時段要抓內文、寫報告，約多 3–6 分鐘
+    timeout-minutes: 10
     env:
       REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
     steps:
@@ -49,18 +40,8 @@ jobs:
             mkdir data
           fi
 
-      - name: Fetch, analyze, annotate
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
-          AI_MODEL: ${{ vars.AI_MODEL }}
-          AI_MODEL_WRITER: ${{ vars.AI_MODEL_WRITER }}
-          AI_DEEP: ${{ vars.AI_DEEP }}
-          AI_TRIGGER: ${{ github.event_name }}  # push 只部署、不呼叫 AI
-          AI_HOURS: ${{ vars.AI_HOURS }}
-        run: |
-          python pipeline/run.py ${{ inputs.force_ai && '--force-ai' || '' }} ${{ inputs.fresh && '--fresh' || '' }}
+      - name: Fetch and analyze
+        run: python pipeline/run.py
 
       - name: Build site
         run: |

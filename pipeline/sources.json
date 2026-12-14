@@ -1,5 +1,5 @@
 {
-  "_note": "媒體來源設定。type=rss 直接抓該媒體 RSS；type=gnews 透過 Google News RSS 以 site: 查詢取得該媒體當日標題（給沒有公開 RSS 的媒體用）。lean 為一般外界認知的立場傾向（green/blue/neutral/unknown），僅用於『報導分布落差』計算，可自行調整或全部改成 unknown。",
+  "_note": "媒體來源設定。type=rss 直接抓該媒體 RSS；type=gnews 透過 Google News RSS 以 site: 查詢取得該媒體當日標題。弱勢來源已補齊官方分類 RSS 與 Google News 雙軌抓取，避免單一來源樣本過低導致指標失真。lean 為一般外界認知的立場傾向（green/blue/neutral/unknown），僅用於『報導分布落差』計算。",
   "sources": [
     {"id": "cna", "name": "中央社", "kind": "通訊社", "lean": "neutral", "feeds": [
       {"type": "rss", "url": "https://feeds.feedburner.com/rsscna/politics"},
@@ -7,14 +7,18 @@
       {"type": "rss", "url": "https://feeds.feedburner.com/rsscna/social"},
       {"type": "rss", "url": "https://feeds.feedburner.com/rsscna/lifehealth"},
       {"type": "rss", "url": "https://feeds.feedburner.com/rsscna/mainland"},
-      {"type": "rss", "url": "https://feeds.feedburner.com/rsscna/local"}
+      {"type": "rss", "url": "https://feeds.feedburner.com/rsscna/local"},
+      {"type": "rss", "url": "https://feeds.feedburner.com/rsscna/intworld"},
+      {"type": "gnews", "site": "cna.com.tw"}
     ]},
     {"id": "pts", "name": "公視新聞", "kind": "公共媒體", "lean": "neutral", "feeds": [
-      {"type": "rss", "url": "https://news.pts.org.tw/xml/newsfeed.xml"}
+      {"type": "rss", "url": "https://news.pts.org.tw/xml/newsfeed.xml"},
+      {"type": "gnews", "site": "news.pts.org.tw"}
     ]},
     {"id": "ltn", "name": "自由時報", "kind": "報系", "lean": "green", "feeds": [
       {"type": "rss", "url": "https://news.ltn.com.tw/rss/all.xml"},
-      {"type": "rss", "url": "https://news.ltn.com.tw/rss/politics.xml"}
+      {"type": "rss", "url": "https://news.ltn.com.tw/rss/politics.xml"},
+      {"type": "rss", "url": "https://news.ltn.com.tw/rss/society.xml"}
     ]},
     {"id": "udn", "name": "聯合新聞網", "kind": "報系", "lean": "blue", "feeds": [
       {"type": "rss", "url": "https://udn.com/rssfeed/news/2/6638?ch=news"},
@@ -24,9 +28,13 @@
       {"type": "gnews", "site": "chinatimes.com"}
     ]},
     {"id": "ettoday", "name": "ETtoday", "kind": "網路媒體", "lean": "unknown", "feeds": [
-      {"type": "rss", "url": "https://feeds.feedburner.com/ettoday/realtime"}
+      {"type": "rss", "url": "https://feeds.feedburner.com/ettoday/realtime"},
+      {"type": "gnews", "site": "ettoday.net"}
     ]},
     {"id": "setn", "name": "三立新聞網", "kind": "電視台", "lean": "green", "feeds": [
+      {"type": "rss", "url": "https://www.setn.com/rss.aspx?PageGroupID=0"},
+      {"type": "rss", "url": "https://www.setn.com/rss.aspx?PageGroupID=6"},
+      {"type": "rss", "url": "https://www.setn.com/rss.aspx?PageGroupID=41"},
       {"type": "gnews", "site": "setn.com"}
     ]},
     {"id": "ftv", "name": "民視新聞", "kind": "電視台", "lean": "green", "feeds": [
@@ -39,7 +47,8 @@
       {"type": "gnews", "site": "news.ebc.net.tw"}
     ]},
     {"id": "newtalk", "name": "新頭殼", "kind": "網路媒體", "lean": "unknown", "feeds": [
-      {"type": "rss", "url": "https://newtalk.tw/rss/all"}
+      {"type": "rss", "url": "https://newtalk.tw/rss/all"},
+      {"type": "gnews", "site": "newtalk.tw"}
     ]},
     {"id": "storm", "name": "風傳媒", "kind": "網路媒體", "lean": "unknown", "feeds": [
       {"type": "gnews", "site": "storm.mg"}
